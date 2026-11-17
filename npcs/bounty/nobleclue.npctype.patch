@@ -1,5 +1,4 @@
-[
-[
-{ "op" : "add", "path" : "/displayTitle", "value" : "Bounty Target"}
-]
+[[{ "op" : "add", "path" : "/displayTitle", "value" : "Bounty Target"}]
+,[{ "op" : "replace", "path" : "/npcname", "value" : "Captain Ignoble"}]
+,[{ "op" : "replace", "path" : "/identity/name", "value" : "Captain Ignoble"}]
 ]
