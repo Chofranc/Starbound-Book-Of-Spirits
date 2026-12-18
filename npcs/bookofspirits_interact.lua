@@ -1,7 +1,7 @@
-local bookOfSpirits_setInteracted = setInteracted or function() end
+local oldInteract = interact
 
-function setInteracted(args) bookOfSpirits_setInteracted(args)	
+function interact(args)
   local myId = entity.id()
   world.sendEntityMessage(args.sourceId,"bookOfSpiritsNPCInteract",myId)
+  return oldInteract(args)
 end
-
