@@ -2,4 +2,6 @@
 Book of Spirits mod for Starbound.
 
 You can also download the Book of Spirits - Names For All NPCs mod [HERE.](https://github.com/Chofranc/Starbound-Book-Of-Spirits/releases/download/v3.0/bookofspirits_name_for_all_npcs_1.2.pak)
+
+
 Book of Spirits - Names For All NPCs: Displays the name for generic hostile npcs alongside their title(IE: Joel - Bandit)
