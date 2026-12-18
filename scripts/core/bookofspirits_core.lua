@@ -8,9 +8,9 @@ function init()
 	message.setHandler("bookOfSpiritsNPCInteract", function(_,_, npcId,isObject)
 		isObject = isObject or false
 		if world.entityExists(npcId) then
-			local type = "npc"
-			if isObject then type = "object" end
-			setEntity(npcId,type)
+			local entityType = "npc"
+			if isObject then entityType = "object" end
+			setEntity(npcId,entityType)
 		end
 	end)
 
@@ -65,30 +65,34 @@ function update(dt)
 	end
 end
 
-function setEntity(entityId, type, index)
+function setEntity(entityId, entityType, index)
 	local name = world.entityName(entityId) -- Shortdescription, Identity Name, npcName, Player Name. IE: Big Ape
-	local typeName = world.entityTypeName(entityId) -- type. IE: apeboss
-	type = type or world.entityType(entityId) -- object, npc, player, monster, etc.
+	local typeName = world.entityTypeName(entityId) -- entityType. IE: apeboss
+	entityType = entityType or world.entityType(entityId) -- object, npc, player, monster, etc.
 	index = index or 1
 
 	if index == 1 then -- If in damage notification. Only take the first hitted entity
 		if self.previousEntity.name ~= name then -- New entity hit
 			self.previousEntity = {typeName = typeName, name = name, nameOverride = "",title = "" , entityId = entityId,capturable = false, capturableTreshold = 0}
-			if type == "npc" then
-				local title = root.npcConfig(typeName).displayTitle or ""
-				if root.npcConfig(typeName).displayTitleAsName ~= nil and self.bookOfSpiritsConfig.displayTitleAsName then
+			if entityType == "npc" then
+				local npcConfig = root.npcConfig(typeName)
+				local title = npcConfig.displayTitle or ""
+				if string.find(typeName,"crewmember") then
+					title = npcConfig.scriptConfig.crew.role.name
+				end
+				if npcConfig.displayTitleAsName ~= nil and self.bookOfSpiritsConfig.displayTitleAsName then
 					self.previousEntity.nameOverride = title
 				else
 					self.previousEntity.title = title
 				end
-			elseif type == "monster" then
+			elseif entityType == "monster" then
 				self.previousEntity.title = root.monsterParameters(typeName).statusSettings.statusProperties.displayTitle or world.getProperty("title_" .. name) or ""
 				self.previousEntity.capturable = root.monsterParameters(typeName).capturable or false
 				self.previousEntity.capturableTreshold = root.monsterParameters(typeName).captureHealthFraction or 0
 				if self.previousEntity.title == "" then
 					self.getTitle = world.sendEntityMessage(entityId, "bookOfSpiritsGetTitle")
 				end
-			elseif type == "object" then
+			elseif entityType == "object" then
 				name = world.getObjectParameter(entityId,"npcName","")
 				self.previousEntity.name = name
 				title = world.getObjectParameter(entityId,"displayTitle","")
